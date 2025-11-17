@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tips & Trik Diet — Panduan Sederhana</title>
+  <meta name="description" content="Kumpulan tips dan trik diet praktis untuk pemula: pola makan, olahraga, mindset, dan resep ringan. Siap copy-paste ke GitHub." />
+  <style>
+    /* Reset & Base */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f7fafc;--card:#ffffff;--muted:#6b7280;--accent:#059669;--accent-2:#0ea5a4;--glass:rgba(15,23,42,0.06)
+    }
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg),#eef2ff); color:#0f172a; padding:28px}
+    .container{max-width:1000px;margin:0 auto}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    h1{font-size:20px}
+    p.lead{color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .section{margin-bottom:14px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-size:12px;color:var(--muted);margin-right:8px}
+    ul.tips{list-style:none;display:flex;flex-direction:column;gap:8px}
+    li.tip{padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.04)}
+    .tip h3{font-size:15px;margin-bottom:6px}
+    .tip p{color:var(--muted);font-size:13px;line-height:1.45}
+    .tip .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .btn{background:var(--accent);border:none;color:white;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(2,6,23,0.06)}
+    .search{display:flex;gap:8px;margin-bottom:12px}
+    input.search-input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)}
+    select,button,input[type=checkbox]{padding:8px;border-radius:8px}
+    .sidebar .small{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .goal{display:flex;gap:8px;align-items:center}
+    .pill{padding:8px 10px;border-radius:999px;background:var(--glass);font-size:13px;color:var(--muted);cursor:pointer}
+    .pill.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    pre{white-space:pre-wrap;word-wrap:break-word;background:#0b1220;color:#e6eef8;padding:10px;border-radius:8px;font-size:13px}
+    .copy-small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Tips & Trik Diet — Panduan Sederhana</h1>
+        <p class="lead">Kumpulan tips praktis untuk diet sehat, cocok untuk pemula. Salin file ini ke GitHub dan langsung tampil sebagai halaman statis.</p>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button id="btn-print" class="btn ghost">Cetak</button>
+        <button id="btn-download" class="btn">Unduh PDF</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section>
+        <div class="card">
+          <div class="section search">
+            <input id="search" class="search-input" placeholder="Cari tips (mis. sarapan, protein, interval)" />
+            <select id="filter">
+              <option value="all">Semua Kategori</option>
+              <option value="makan">Pola Makan</option>
+              <option value="olahraga">Olahraga</option>
+              <option value="mindset">Mindset</option>
+              <option value="resip">Resep Ringan</option>
+            </select>
+            <button id="btn-clear" class="btn ghost">Reset</button>
+          </div>
+
+          <div class="section">
+            <div class="tag">✅ Sehat</div>
+            <div class="tag">💡 Praktis</div>
+            <div class="tag">⏱ Cepat</div>
+          </div>
+
+          <ul id="tipsList" class="tips"></ul>
+
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div class="copy-small">File ini statis — edit HTML untuk menambah/mengubah tips.</div>
+            <div>
+              <button id="btn-copy-all" class="btn ghost">Salin Semua Tips</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <h3>Contoh Template JSON (untuk impor)</h3>
+          <pre id="jsonExample">[ { "title": "Sarapan bernutrisi", "category": "makan", "body": "Tidak melewatkan sarapan; pilih sumber protein + serat (telur + roti gandum + buah)." } ]</pre>
+          <div style="margin-top:8px;display:flex;gap:8px"><button id="btn-import-json" class="btn">Impor JSON</button><input id="jsonArea" placeholder="Tempel JSON di sini" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)" /></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <div class="section">
+            <div class="small">Pilih Tujuan</div>
+            <div class="goal">
+              <div class="pill active" data-goal="loss">Turun Berat</div>
+              <div class="pill" data-goal="maintain">Pertahankan</div>
+              <div class="pill" data-goal="gain">Tambah Otot</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="small">Ringkasan Cepat</div>
+            <ul style="color:var(--muted);font-size:14px;line-height:1.6">
+              <li>Defisit kalori moderat ~ 300-500 kkal/hari untuk penurunan berat.</li>
+              <li>Prioritaskan protein untuk tenaga dan pemeliharaan otot.</li>
+              <li>Jaga tidur 7–9 jam & hidrasi cukup.</li>
+              <li>Jadikan kebiasaan, bukan diet ekstrem.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="small">Sumber Cepat</div>
+            <div style="font-size:13px;color:var(--muted);">- Kalkulator kalori (online) • - Pelatih kebugaran • - Ahli gizi</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Buat oleh Anda • Edit file ini lalu publish ke GitHub Pages untuk membagikan.
+    </footer>
+  </div>
+
+<script>
+// --- Data awal tips ---
+const INITIAL_TIPS = [
+  {title: 'Sarapan bernutrisi', category:'makan', body:'Jangan lewatkan sarapan. Pilih kombinasi protein + karbohidrat kompleks + serat (mis. telur, roti gandum, buah). Ini membantu kontrol nafsu makan.'},
+  {title: 'Kontrol porsi', category:'makan', body:'Gunakan piring lebih kecil, perhatikan porsi karbohidrat. Makan pelan — tunggu 15-20 menit sebelum ambil tambahan.'},
+  {title: 'Protein di setiap makan', category:'makan', body:'Sertakan protein (ayam, ikan, tahu, tempe, telur) untuk rasa kenyang lebih lama dan pemeliharaan otot.'},
+  {title: 'Minum air sebelum makan', category:'makan', body:'Minum segelas air 20-30 menit sebelum makan dapat membantu mengurangi porsi.'},
+  {title: 'Interval training', category:'olahraga', body:'HIIT 10-20 menit 2–3x/minggu efektif membakar kalori dan memperbaiki kebugaran kardio.'},
+  {title: 'Kombinasi kardio + kekuatan', category:'olahraga', body:'Latihan beban membantu menjaga/menambah massa otot, yang meningkatkan BMR (kalori basal).'},
+  {title: 'Tidur cukup', category:'mindset', body:'Kurang tidur meningkatkan hormon kelaparan (ghrelin) dan mengganggu metabolisme. Usahaka
